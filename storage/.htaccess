@@ -1,0 +1,3 @@
+# Storage direktori tidak boleh diakses langsung dari web.
+# File media hanya disajikan melalui media_public.php (status PUBLISHED).
+Require all denied

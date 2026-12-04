@@ -1,0 +1,25 @@
+# ==============================================================================
+# IR PARFUM / SCENTORY ESSENCE - APACHE PRODUCTION HARDENING (.htaccess)
+# ==============================================================================
+
+# Disable directory listing
+Options -Indexes
+
+# Follow symlinks
+Options +FollowSymLinks
+
+# Block access to hidden files and directories (e.g. .git, .env)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule "(^|/)\.(?!well-known)" - [F,L]
+</IfModule>
+
+# Block access to sensitive file extensions
+<FilesMatch "(?i)\.(env|sql|md|json|lock|bak|log|ini|sh|bat|yaml|yml)$">
+    Require all denied
+</FilesMatch>
+
+# Block access to internal application directories
+<IfModule mod_rewrite.c>
+    RewriteRule ^(config|models|classes|database|tests|docs|storage|\.superpowers)/ - [F,L]
+</IfModule>

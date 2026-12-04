@@ -1,0 +1,20 @@
+# Environment (kredensial DB lokal - JANGAN commit)
+.env
+!.env.example
+
+# Tooling lokal
+.superpowers/
+
+# Logs
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Runtime data
+storage/cache/
+storage/sessions/
+vendor/
